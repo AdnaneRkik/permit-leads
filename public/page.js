@@ -39,7 +39,7 @@ function card(l) {
   top.append(el('b', '', `${small(l.address ?? 'Address left out')}${l.suite ? `, suite ${l.suite}` : l.floor ? `, floor ${l.floor}` : ''}`), el('span', 'pts', `${l.points} points`));
   c.append(top, el('p', 'job__why', l.why));
   if (l.before) c.append(el('p', 'job__before', l.before[0].toUpperCase() + l.before.slice(1)));
-  c.append(el('p', 'job__builder', l.builder ? 'Builder: on the permit, name hidden in this demo' : 'Builder: not named on the permit yet'));
+  c.append(el('p', 'job__builder', l.builder ? 'Builder: on the permit, name hidden here' : 'Builder: not named on the permit yet'));
   const d = el('details'); d.append(el('summary', '', 'What the permit says'), el('p', '', l.text), el('p', 'muted', `Permit ${l.permit}, issued ${nice(l.date)}`)); c.append(d);
   return c;
 }

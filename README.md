@@ -4,7 +4,7 @@ An n8n workflow that reads Chicago's new building permits every weekday morning 
 
 **Try it:** https://adnaneautomations.com/demos/permit-leads/
 
-The permits are real and public. The company, Brackwell Floors, is made up.
+The permits are real and public. The company, Brackwell Floors, is an example.
 
 ![One run in n8n](public/workflow.png)
 
