@@ -1,0 +1,10 @@
+{
+  "name": "permit-leads",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "workflow": "node n8n/build.mjs n8n",
+    "page": "node scripts/page.mjs"
+  }
+}
