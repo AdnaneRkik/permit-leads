@@ -36,7 +36,7 @@
     <h1>Building Permit Leads</h1>
     <p class="q">Who in Chicago is about to need a new floor?</p>
     <p class="lead">The city publishes its building permits. In December 2026 there were 1,964 up to the 28th, most of them for private homes, wiring, signs, roofs or solar panels. Every weekday at 6:30 an n8n workflow reads the new ones and mails Brackwell Floors, a made-up company for offices and shops, the few that are worth a call.</p>
-    <dl class="facts"><div><dt>Built with</dt><dd>n8n and the City of Chicago's open data. No paid lead list</dd></div><div><dt>Useful when</dt><dd>Your next customers show up in a public record before they start asking for quotes</dd></div><div><dt>Test result</dt><dd>27 of 32 good permits found among 120 it had never seen. All 15 under "Call today" were right</dd></div></dl>
+    <dl class="facts"><div><dt>Built with</dt><dd>n8n and the City of Chicago's open data. No paid lead list</dd></div><div><dt>Useful when</dt><dd>Your next customers show up in a public record before they start asking for quotes</dd></div><div><dt>Test result</dt><dd>20 of 22 good permits found among 120 it had never seen, checked against an AI reader. No clear mistake under "Call today"</dd></div></dl>
 
     <section class="panel">
       <h2>Read the morning mail</h2>
@@ -53,21 +53,21 @@
 
     <section class="panel">
       <h2>How good is it?</h2>
-      <p style="margin:0 0 14px">I made the rules with the permits of November only. Then 120 permits of December were drawn by lot, from the three groups where such jobs can be. A second reader, an AI that did not know the rules, went through them one by one and wrote down which are worth a call. After that the rules ran once.</p>
+      <p style="margin:0 0 14px">I made the rules with the permits of November. A first test on 120 permits of December and a review showed what they got wrong, so I corrected them. Then 120 other December permits were drawn by lot, from the three groups where such jobs can be. A second reader, an AI that did not know the rules, wrote down for each one if it is worth a call. After that the rules ran once.</p>
       <div class="nums">
-        <div><b>27 of 32</b><span>good permits found: 15 under "Call today" and 12 under "Have a look"</span></div>
-        <div><b>0</b><span>wrong ones under "Call today". Under "Have a look" there were 3</span></div>
-        <div><b>5</b><span>good ones missed, for example a new car wash where the text talks mostly about fences and parking</span></div>
+        <div><b>20 of 22</b><span>good permits found: 14 under "Call today" and 6 under "Have a look"</span></div>
+        <div><b>0</b><span>of the 94 bad ones under "Call today". Under "Have a look" there were 5</span></div>
+        <div><b>2</b><span>good ones missed, for example a church that becomes a theater, because the text also names one apartment</span></div>
       </div>
-      <p style="margin:14px 0 0">For 2 permits the reader could not tell, and the rules skipped both. I did not repair these misses afterwards, because then the test would say nothing. Only the minimum amount works differently since, and the result is the same.</p>
+      <p style="margin:14px 0 0">For 4 permits the reader could not tell: the rules put 1 under "Call today" and 3 under "Have a look". I did not change the rules after this test, because then it would say nothing. The reader is not a flooring person, so with a real company I would do this test again with its own yes and no.</p>
     </section>
 
     <section class="panel">
       <h2>The real workflow in n8n</h2>
-      <figure><a href="workflow.png"><img class="shot" src="workflow.png" width="1640" height="560" loading="lazy" alt="The workflow in n8n after a run: every step from the city to the mail and the lead list is green" /></a><figcaption>One run in n8n, for the morning of December 17. 240 leads were known already, 8 are new.</figcaption></figure>
+      <figure><a href="workflow.png"><img class="shot" src="workflow.png" width="1640" height="560" loading="lazy" alt="The workflow in n8n after a run: every step from the city to the mail and the lead list is green" /></a><figcaption>Tap it to see it large. One run in n8n, for the morning of December 17. 244 leads were known from the five mornings I ran before it, 8 are new.</figcaption></figure>
       <div class="cols"><figure><a href="mail.png"><img class="shot" src="mail.png" width="1040" height="960" loading="lazy" alt="The morning mail: jobs to call today with address, points and reasons" /></a><figcaption>The mail that arrived. The real one also names the builder on the permit. The city gives no phone number, so finding it would be a next step.</figcaption></figure><figure><a href="leads.png"><img class="shot" src="leads.png" width="1640" height="491" loading="lazy" alt="The lead list in an n8n data table with permit, date, address, floor, suite and verdict" /></a><figcaption>The lead list in n8n, so nothing is sent twice.</figcaption></figure></div>
       <ul class="plain">
-        <li><b>No job gets lost.</b> The list of sent jobs is written after the mail went out. If the mail server is down, the same jobs come the next morning, and after a longer break it goes back to the last list.</li>
+        <li><b>No job gets lost.</b> The list of sent jobs is written after the mail went out. If the mail server is down, the same jobs come the next morning, and after a longer break it goes back to the last list. I tried a break of four weeks.</li>
         <li><b>It remembers the building.</b> A demolition is often followed by the real job on the same floor, so the mail says so instead of hiding it as a double.</li>
         <li><b>It does not go quiet.</b> When the city's table does not answer, stands still or changes its columns, the office gets a mail with the reason. I tried each of these in n8n.</li>
         <li><b>Every lead has its reasons.</b> They are plain rules, so there is no AI bill. The three wishes above are fields in the workflow.</li>
