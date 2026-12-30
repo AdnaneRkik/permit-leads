@@ -12,7 +12,7 @@ const areasFor = (v) => (v === 'all' ? [] : v === 'out' ? [...Array(77)].map((_,
 
 // Plays all mornings with the wishes of the visitor, so "same floor as" is right on each of them.
 function play() {
-  const want = { ...profile, minCost: Number($('min').value), areas: areasFor($('area').value) };
+  const want = { ...profile, minCost: Number($('min').value), areas: areasFor($('area').value), more: $('more').value ? $('more').value.split(',') : [] };
   const known = [...data.known]; days = [];
   let from = data.from;
   for (let d = new Date(`${data.from}T12:00:00Z`); ; d = new Date(+d + 864e5)) {
@@ -23,7 +23,7 @@ function play() {
     for (const [date, c] of Object.entries(data.counts)) if (date >= from && date < day) for (const [why, n] of Object.entries(c)) m.counts[why] = (m.counts[why] ?? 0) + n;
     for (const p of data.permits) {
       if (p.date < from || p.date >= day) continue;
-      const lead = { homes: null, others: null, revises: null, floor: null, suite: null, size: null, ...p }, j = judge(lead, want);
+      const lead = { homes: null, others: null, shared: null, revises: null, floor: null, suite: null, size: null, ...p }, j = judge(lead, want);
       Object.assign(lead, j, { why: j.why.join('; ') });
       if (j.verdict === 'skip') { m.skipped.push(lead); continue; }
       lead.before = before(lead, known); known.push(lead); m[j.verdict].push(lead);
@@ -39,6 +39,7 @@ function card(l) {
   top.append(el('b', '', `${small(l.address ?? 'Address left out')}${l.suite ? `, suite ${l.suite}` : l.floor ? `, floor ${l.floor}` : ''}`), el('span', 'pts', `${l.points} points`));
   c.append(top, el('p', 'job__why', l.why));
   if (l.before) c.append(el('p', 'job__before', l.before[0].toUpperCase() + l.before.slice(1)));
+  c.append(el('p', 'job__builder', l.builder ? 'Builder: on the permit, name hidden in this demo' : 'Builder: not named on the permit yet'));
   const d = el('details'); d.append(el('summary', '', 'What the permit says'), el('p', '', l.text), el('p', 'muted', `Permit ${l.permit}, issued ${nice(l.date)}`)); c.append(d);
   return c;
 }
@@ -69,7 +70,7 @@ function show() {
 
 const step = (n) => { now = days[days.findIndex((x) => x.day === now) + n].day; strip(); show(); };
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
-$('min').onchange = $('area').onchange = () => { play(); strip(); show(); };
+$('min').onchange = $('area').onchange = $('more').onchange = () => { play(); strip(); show(); };
 try {
   data = await (await fetch('permits.json?v=1')).json(); now = '2026-12-17'; play(); strip(); show();
 } catch { $('mail').textContent = 'The permits did not load. Please reload the page.'; }

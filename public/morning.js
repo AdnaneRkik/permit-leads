@@ -1,7 +1,7 @@
 // One morning: is the city's data complete, which leads are new, and what does the mail say.
 import { judge, profile, readPermit } from './permits.js?v=1';
 
-const NEEDED = ['permit_', 'issue_date', 'permit_type', 'street_name', 'community_area', 'reported_cost'];
+const NEEDED = ['permit_', 'issue_date', 'permit_type', 'street_name', 'community_area', 'reported_cost', 'work_description'];
 const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
 const day = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 const safe = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -18,7 +18,7 @@ export function check(rows, today, limit = 5000) {
   return null;
 }
 
-const floorOf = (p) => p.floor ?? (/^\d{3,5}$/.test(p.suite ?? '') ? String(Math.floor(Number(p.suite) / 100)) : null);
+const floorOf = (p) => p.floor || (/^\d{3,5}$/.test(p.suite ?? '') ? String(Math.floor(Number(p.suite) / 100)) : null);
 
 // What the company already knows about the same place. The lead is still shown, because a demolition is often followed by the job itself.
 export function before(p, known) {
@@ -27,6 +27,15 @@ export function before(p, known) {
   const same = here.filter((x) => (p.suite && x.suite ? x.suite === p.suite : floor === floorOf(x))).sort((a, b) => (a.date < b.date ? 1 : -1))[0];
   if (!same) return null;
   return `same ${p.suite && same.suite ? 'suite' : floor ? 'floor' : 'address'} as permit ${same.permit} of ${day(same.date)}${/demolition/.test(same.why ?? '') ? ', which was the demolition' : ''}`;
+}
+
+// The wishes come from people, so a typing mistake must not quietly mean "the whole city".
+export function wishes(w) {
+  const list = (t) => (Array.isArray(t) ? t : String(t ?? '').split(/[,;]+/)).map((x) => String(x).trim()).filter(Boolean);
+  const areas = list(w.areas).flatMap((x) => (/^[\d ]+$/.test(x) ? x.split(/ +/) : [x])), wrong = areas.filter((a) => !/^\d+$/.test(a) || Number(a) < 1 || Number(a) > 77);
+  if (wrong.length) return { reason: `"${wrong[0]}" is not a Chicago area. In "What we want", write the numbers from 1 to 77 with commas, or leave it empty for the whole city.` };
+  if (!(Number(w.minCost) >= 0)) return { reason: 'The minimum amount in "What we want" is not a number.' };
+  return { want: { ...profile, ...w, minCost: Number(w.minCost), areas: areas.map(Number), more: list(w.more) } };
 }
 
 // known: the leads that were in an earlier mail.
@@ -61,4 +70,5 @@ export function mail(m, today, want = profile) {
   return { subject, html };
 }
 
-export const trouble = (reason, today) => ({ subject: `Permit list did not run (${day(today)})`, html: `<div style="font:15px/1.5 Helvetica,Arial,sans-serif;color:#0D2137;max-width:640px"><p><b>There is no list this morning.</b></p><p>${safe(reason)}</p><p>Nothing is lost: the next good run looks back 10 days.</p></div>` });
+// sent: the morning mail itself went out before something broke.
+export const trouble = (reason, today, sent = false) => (sent ? { subject: `Some jobs will come twice (${day(today)})`, html: `<div style="font:15px/1.5 Helvetica,Arial,sans-serif;color:#0D2137;max-width:640px"><p><b>This morning's list is fine, but it was not saved.</b></p><p>${safe(reason)}</p><p>The same jobs will be in the next mail again.</p></div>` } : { subject: `Permit list did not run (${day(today)})`, html: `<div style="font:15px/1.5 Helvetica,Arial,sans-serif;color:#0D2137;max-width:640px"><p><b>There is no list this morning.</b></p><p>${safe(reason)}</p><p>The next good run goes back to the last list, so the jobs of today come then.</p></div>` });

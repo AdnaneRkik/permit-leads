@@ -12,9 +12,9 @@ const december = rows.filter((r) => inTime(r, START)), counts = {}, permits = []
 for (const p of december.map(readPermit)) {
   const j = judge(p), reason = j.why[0].replace(/ \(.*/, '');
   if (j.verdict === 'skip' && (/^(only|a permit for|private homes|a tent)/.test(reason) || !p.text)) { (counts[p.date] ??= {})[reason] = (counts[p.date][reason] ?? 0) + 1; continue; }
-  const { builder, revises, homes, others, ...rest } = p; // the builder's name stays in the workflow
+  const { builder, revises, homes, others, shared, ...rest } = p; // the builder's name stays in the workflow, the page only knows if there is one
   if (judge(p, { ...profile, minCost: 0 }).verdict === 'skip') delete rest.address; // not a lead, so nobody needs to know where it is
-  permits.push(Object.fromEntries(Object.entries({ ...rest, revises, homes, others }).filter(([, v]) => v !== null && v !== '')));
+  permits.push(Object.fromEntries(Object.entries({ ...rest, revises, homes, others, shared, builder: builder ? 1 : null }).filter(([, v]) => v !== null && v !== '')));
 }
 // Only what the page needs to say "same floor as the permit of November 13".
 const earlier = morning(rows.filter((r) => r.issue_date.slice(0, 10) < START), []), places = new Set(permits.map((p) => p.address));
