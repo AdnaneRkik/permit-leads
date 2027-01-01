@@ -1,5 +1,7 @@
 # Building Permit Leads
 
+[![Tests](https://github.com/AdnaneRkik/permit-leads/actions/workflows/tests.yml/badge.svg)](https://github.com/AdnaneRkik/permit-leads/actions/workflows/tests.yml)
+
 An n8n workflow that reads Chicago's new building permits every weekday morning and emails a flooring company the few that are worth a call, each with a reason.
 
 **Try it:** https://adnaneautomations.com/demos/permit-leads/
