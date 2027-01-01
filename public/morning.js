@@ -1,5 +1,5 @@
 // One morning: is the city's data complete, which leads are new, and what does the mail say.
-import { judge, profile, readPermit } from './permits.js?v=1';
+import { judge, profile, readPermit } from './permits.js?v=2';
 
 const NEEDED = ['permit_', 'issue_date', 'permit_type', 'street_name', 'community_area', 'reported_cost', 'work_description'];
 const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);

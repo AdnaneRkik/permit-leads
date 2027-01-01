@@ -5,7 +5,7 @@ import { judge, profile, readPermit } from '../lib/permits.mjs';
 import { before, check, mail, morning, remember, trouble, wishes } from '../lib/morning.mjs';
 import { build } from '../n8n/build.mjs';
 
-// Made-up permits in the way the city writes them.
+// Sample permits in the way the city writes them.
 let n = 0;
 const row = (work_description, more = {}) => ({ permit_: String(200000000 + ++n), issue_date: '2026-12-15T00:00:00.000', permit_type: 'PERMIT - RENOVATION/ALTERATION', street_number: '10', street_direction: 'N', street_name: 'SAMPLE ST', community_area: '32', reported_cost: '150000', work_description, ...more });
 const verdict = (text, more, want) => judge(readPermit(row(text, more)), want).verdict;
@@ -105,7 +105,7 @@ test('the builder is named in the mail, and can be left out', () => {
 
 test('the workflow in n8n/ and the page carry the same rules as lib/', () => {
   assert.deepEqual(JSON.parse(readFileSync(new URL('../n8n/permit-leads.json', import.meta.url))), JSON.parse(JSON.stringify(build())));
-  for (const f of ['permits', 'morning']) assert.equal(readFileSync(new URL(`../public/${f}.js`, import.meta.url), 'utf8'), readFileSync(new URL(`../lib/${f}.mjs`, import.meta.url), 'utf8').replace("'./permits.mjs'", "'./permits.js?v=1'"));
+  for (const f of ['permits', 'morning']) assert.equal(readFileSync(new URL(`../public/${f}.js`, import.meta.url), 'utf8'), readFileSync(new URL(`../lib/${f}.mjs`, import.meta.url), 'utf8').replace("'./permits.mjs'", "'./permits.js?v=2'"));
 });
 test('the Code nodes run on their own', async () => {
   const w = build(), js = (name) => w.nodes.find((x) => x.name === name).parameters.jsCode, rows = [row(OFFICE)], AsyncFunction = (async () => {}).constructor; let change = {}, ran = [];

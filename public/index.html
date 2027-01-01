@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Building Permit Leads: a daily list of jobs from public data, in n8n | Adnane R. Automations</title>
-  <meta name="description" content="Every morning n8n reads Chicago's new building permits and mails a flooring company the few worth a call, each with a reason. Real city data, example company." />
+  <meta name="description" content="Every morning n8n reads Chicago's new building permits and emails a flooring company the few worth a call, each with a reason. Real city data, example company." />
   <link rel="canonical" href="https://adnaneautomations.com/demos/permit-leads/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://adnaneautomations.com/demos/permit-leads/" />
@@ -15,7 +15,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="/assets/favicon.png" />
-  <link rel="stylesheet" href="demo.css?v=1" />
+  <link rel="stylesheet" href="demo.css?v=2" />
   <style>
     .q { font: 600 1.25rem/1.35 var(--head); margin: 0 0 10px; }
     .wish { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0; } .wish label { display: grid; gap: 5px; font-size: .9rem; font-weight: 700; } .wish select { font: inherit; font-weight: 400; font-size: 1rem; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); min-width: 0; width: 100%; }
@@ -35,11 +35,11 @@
     <span class="tag">Real city data, example company</span>
     <h1>Building Permit Leads</h1>
     <p class="q">Who in Chicago is about to need a new floor?</p>
-    <p class="lead">The city publishes its building permits. In December 2026 there were 1,964 up to the 28th, most of them for private homes, wiring, signs, roofs or solar panels. Every weekday at 6:30 an n8n workflow reads the new ones and mails Brackwell Floors, an example company for offices and shops, the few that are worth a call.</p>
-    <dl class="facts"><div><dt>Built with</dt><dd>n8n and the City of Chicago's open data. No paid lead list</dd></div><div><dt>Useful when</dt><dd>Your next customers show up in a public record before they start asking for quotes</dd></div><div><dt>Test result</dt><dd>20 of 22 good permits found among 120 it had never seen, checked against an AI reader. No clear mistake under "Call today"</dd></div></dl>
+    <p class="lead">The city publishes its building permits. In December 2026 there were 1,964 up to the 28th, most of them for private homes, wiring, signs, roofs or solar panels. Every weekday at 6:30 an n8n workflow reads the new ones and emails Brackwell Floors, an example company for offices and shops, the few that are worth a call. Each job comes with address, value and builder. The city gives no phone numbers, so I can add a lookup for those.</p>
+    <dl class="facts"><div><dt>Built with</dt><dd>n8n and the City of Chicago's open data. No paid lead list</dd></div><div><dt>Useful when</dt><dd>Your next customers show up in a public record before they start asking for quotes</dd></div><div><dt>Test result</dt><dd>20 of 22 good permits found in a blind test, 14 of them under "Call today"</dd></div></dl>
 
     <section class="panel">
-      <h2>Read the morning mail</h2>
+      <h2>Read the morning email</h2>
       <p style="margin:0">Pick a morning in December. The green number is how many jobs to call about: those with 60 points or more. Then change what the company wants.</p>
       <div class="wish">
         <label>Call today only from<select id="min"><option value="20000" selected>$20,000</option><option value="100000">$100,000</option><option value="250000">$250,000</option><option value="1000000">$1,000,000</option></select></label>
@@ -53,7 +53,7 @@
 
     <section class="panel">
       <h2>How good is it?</h2>
-      <p style="margin:0 0 14px">I made the rules with the permits of November. A first test on 120 permits of December and a review showed what they got wrong, so I corrected them. Then 120 other December permits were drawn by lot, from the three groups where such jobs can be. A second reader, an AI that did not know the rules, wrote down for each one if it is worth a call. After that the rules ran once.</p>
+      <p style="margin:0 0 14px">I made the rules with the permits of November. A first test on 120 permits of December and a review showed what they got wrong, so I corrected them. Then 120 other December permits were picked at random, from the three groups where such jobs can be. A second reader, an AI that did not know the rules, wrote down for each one if it is worth a call. After that the rules ran once.</p>
       <div class="nums">
         <div><b>20 of 22</b><span>good permits found: 14 under "Call today" and 6 under "Have a look"</span></div>
         <div><b>0</b><span>of the 94 bad ones under "Call today". Under "Have a look" there were 5</span></div>
@@ -65,24 +65,24 @@
     <section class="panel">
       <h2>The real workflow in n8n</h2>
       <figure><a href="workflow.png"><img class="shot" src="workflow.png" width="1640" height="560" loading="lazy" alt="The workflow in n8n after a run: every step from the city to the mail and the lead list is green" /></a><figcaption>Tap it to see it large. One run in n8n, for the morning of December 17. 244 leads were known from the five mornings I ran before it, 8 are new.</figcaption></figure>
-      <div class="cols"><figure><a href="mail.png"><img class="shot" src="mail.png" width="1040" height="960" loading="lazy" alt="The morning mail: jobs to call today with address, points and reasons" /></a><figcaption>The mail that arrived. The real one also names the builder on the permit. The city gives no phone number, so finding it would be a next step.</figcaption></figure><figure><a href="leads.png"><img class="shot" src="leads.png" width="1640" height="491" loading="lazy" alt="The lead list in an n8n data table with permit, date, address, floor, suite and verdict" /></a><figcaption>The lead list in n8n, so nothing is sent twice.</figcaption></figure></div>
+      <div class="cols"><figure><a href="mail.png"><img class="shot" src="mail.png" width="1040" height="960" loading="lazy" alt="The morning email: jobs to call today with address, points and reasons" /></a><figcaption>The email that arrived. The real one also names the builder on the permit. The city gives no phone number, so finding it would be a next step.</figcaption></figure><figure><a href="leads.png"><img class="shot" src="leads.png" width="1640" height="491" loading="lazy" alt="The lead list in an n8n data table with permit, date, address, floor, suite and verdict" /></a><figcaption>The lead list in n8n, so nothing is sent twice.</figcaption></figure></div>
       <ul class="plain">
-        <li><b>No job gets lost.</b> The list of sent jobs is written after the mail went out. If the mail server is down, the same jobs come the next morning, and after a longer break it goes back to the last list. I tried a break of four weeks.</li>
-        <li><b>It remembers the building.</b> A demolition is often followed by the real job on the same floor, so the mail says so instead of hiding it as a double.</li>
-        <li><b>It does not go quiet.</b> When the city's table does not answer, stands still or changes its columns, the office gets a mail with the reason. I tried each of these in n8n.</li>
+        <li><b>No job gets lost.</b> The list of sent jobs is written after the email went out. If the mail server is down, the same jobs come the next morning, and after a longer break it goes back to the last list. I tried a break of four weeks.</li>
+        <li><b>It remembers the building.</b> A demolition is often followed by the real job on the same floor, so the email says so instead of hiding it as a double.</li>
+        <li><b>It does not go quiet.</b> When the city's table does not answer, stands still or changes its columns, the office gets an email with the reason. I tried each of these in n8n.</li>
         <li><b>Every lead has its reasons.</b> They are plain rules, so there is no AI bill. The three wishes above are fields in the workflow.</li>
       </ul>
     </section>
 
     <section class="panel">
       <h2>For your business</h2>
-      <p style="margin:0">Flooring in Chicago is only the example. The same way of working fits other trades, other cities, new companies, tenders or court records, if the source is public and may be used. Leads can go to your CRM or a Google Sheet instead of a mail. Tell me who your customers are and what happens just before they need you.</p>
+      <p style="margin:0">Flooring in Chicago is only the example. The same way of working fits other trades, other cities, new companies, tenders or court records, if the source is public and may be used. Leads can go to your CRM or a Google Sheet instead of an email. Tell me who your customers are and what happens just before they need you.</p>
       <p style="margin:12px 0 0">I am Adnane, a freelancer from Madrid: Top Rated Plus on Upwork, with 85 finished projects.</p>
-      <p class="row" style="margin:16px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your leads</a><a class="btn" href="https://github.com/AdnaneRkik/permit-leads">Code and workflow on GitHub</a></p>
+      <p class="row" style="margin:16px 0 0"><a class="btn btn--main" href="https://adnaneautomations.com/#contact">Ask about your leads</a><a class="btn" href="https://github.com/AdnaneRkik/permit-leads">Code and workflow on GitHub</a><a class="btn" href="https://adnaneautomations.com/about#faq">Common questions</a></p>
     </section>
 
     <p class="muted" style="margin:0">Data: <a href="https://data.cityofchicago.org/d/ydr8-5enu">Building Permits, City of Chicago</a>, a copy from December 30, 2026. Names of people and builders are left out, and so are texts and addresses of private homes. This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.</p>
   </main>
-  <script type="module" src="page.js?v=2"></script>
+  <script type="module" src="page.js?v=3"></script>
 </body>
 </html>

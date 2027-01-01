@@ -1,5 +1,5 @@
 // The rules. They read a building permit the way the office of a flooring company would, and give a reason for every point.
-// The same file runs in the n8n Code nodes, in the tests and on the demo page.
+// The same file runs in the n8n Code nodes, in the tests and on the page.
 
 export const profile = {
   company: 'Brackwell Floors',
@@ -24,7 +24,7 @@ const GROUP = /\b(?:OCCUPANC\w*|GROUPS?|USE GROUP)[^.;)]{0,40}?\b(A-?[1-5]|B|E|M
 const INSIDE = words(['BUILD[- ]?OUTS?', 'FIT[- ]?OUTS?', 'REMODEL\\w*', 'RENOVAT\\w*', 'INTERIORS? (?:AND EXTERIOR |TENANT )?(?:ALTERATIONS?|ALTERNATIONS?|WORK|REHAB\\w*|REPAIRS?|RENOVATIONS?|REMODELING)', 'INT ALTERATIONS?',
   'ALTERATIONS? (?:OF|TO) (?:THE )?INTERIOR', 'LEVEL [123] ALTERATIONS?', 'ALTERATIONS? TO (?:AN? )?(?:EXISTING )?(?:\\d+-STORY )?VACANT', 'TENANT IMP(?:RO|OR)VEMENTS?', 'PARTITIONS?', 'ALTERATIONS? (?:TO|OF|IN) (?:AN )?EXISTING (?:COMMERCIAL )?(?:OFFICE|RETAIL|RESTAURANT|TENANT|COMMERCIAL|SPACE|STOREFRONT)',
   'CONVERT\\w*', 'CHANGE OF (?:USE|OCCUPANCY)', 'RECONFIGUR\\w*', 'REHAB\\w*', 'GUT', 'RESTROOMS?', 'TOILET ROOMS?', 'CEILINGS?', '(?:SLAB|FLOOR) INFILL', 'NEW (?:CAFE|COFFEE SHOP|RESTAURANT|SALON|CLINIC|OFFICES?|STORE|BAKERY|DAY ?CARE|GYM)']);
-const FLOORS = words(['FLOORING', 'FLOOR FINISH(?:ES)?', 'FINISH(?:ES)?', 'CARPET(?:ING)?', 'TILES?', 'LVT', 'VINYL', 'TERRAZZO', 'HARDWOOD']);
+const FLOORS = words(['FLOORING', 'FLOOR FINISH(?:ES)?', 'FINISH(?:ES)?', 'CARPET(?:ING)?', '(?<!CEILING )TILES?', 'LVT', 'VINYL(?! (?:SIDING|WINDOWS?))', 'TERRAZZO', 'HARDWOOD']);
 const OUTSIDE = words(['FA[CÇ]ADE', 'SOFFIT', 'PORCH(?:ES)?', 'DECK', 'FENCE', 'ROOF(?:ING|TOP)?', 'REROOF\\w*', 'MASONRY REPAIR', 'TUCKPOINT\\w*', 'LINTELS?', 'ANTENNAS?', 'EQUIPMENT PLATFORM', 'CELL', 'SIGNS?', 'SIGNAGE', 'TENTS?',
   'CHARGING', 'PARKING', 'GARAGE', 'LANDSCAP\\w*', 'SCAFFOLD\\w*', 'CANOPY', 'AWNING', 'CURTAIN WALL', 'EXTERIOR WALL', 'PATIO', 'STAGE', 'SOLAR']);
 const TECHNICAL = words(['HOOD', 'HVAC', 'RTU', 'CHILLER', 'BOILER', 'FURNACE', 'SPRINKLER', 'FIRE ALARM', 'FIRE PUMP', 'GENERATOR', 'ELEVATOR', 'ESCALATOR', 'SWITCHGEAR', 'ELECTRICAL SERVICE', 'RACKING', 'RACKS?', 'COOLING TOWER',

@@ -1,5 +1,5 @@
-import { judge, profile } from './permits.js?v=1';
-import { before } from './morning.js?v=1';
+import { judge, profile } from './permits.js?v=2';
+import { before } from './morning.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };

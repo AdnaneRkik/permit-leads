@@ -1,4 +1,4 @@
-// Makes public/permits.json for the demo page out of the city's permits: no names of people or firms from the contact columns, no texts and addresses of homes.
+// Makes public/permits.json for the page out of the city's permits: no names of people or firms from the contact columns, no texts and addresses of homes.
 // Usage: node scripts/page.mjs [file with the city's rows]. Without a file it asks the city.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { judge, profile, readPermit } from '../lib/permits.mjs';
@@ -24,5 +24,5 @@ console.log(`${december.length} permits, ${permits.length} with text, ${known.le
 
 // The page uses the same rules as the workflow.
 const copies = { 'permits.js': 'permits.mjs', 'morning.js': 'morning.mjs' };
-const copy = (name) => readFileSync(new URL(`../lib/${name}`, import.meta.url), 'utf8').replace("'./permits.mjs'", "'./permits.js?v=1'");
+const copy = (name) => readFileSync(new URL(`../lib/${name}`, import.meta.url), 'utf8').replace("'./permits.mjs'", "'./permits.js?v=2'");
 for (const [to, from] of Object.entries(copies)) writeFileSync(new URL(`../public/${to}`, import.meta.url), copy(from));
